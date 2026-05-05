@@ -6,8 +6,16 @@ package com.lazycaptcha
  */
 internal object LazyCaptchaHtml {
 
-    fun render(siteKey: String, baseUrl: String, type: String, theme: String): String {
+    fun render(
+        siteKey: String,
+        baseUrl: String,
+        type: String,
+        theme: String,
+        widget: String,
+        width: String?
+    ): String {
         val scriptUrl = "$baseUrl/api/captcha/v1/lazycaptcha.js"
+        val widthAttr = width?.let { " data-width=\"${it.htmlEscape()}\"" } ?: ""
         return """
 <!DOCTYPE html>
 <html>
@@ -18,7 +26,7 @@ internal object LazyCaptchaHtml {
     body { margin:0; padding:24px; display:flex; align-items:center; justify-content:center;
            min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,sans-serif;
            background:${if (theme == "dark") "#1a1a2e" else "#ffffff"}; }
-    #container { width:100%; max-width:340px; }
+    #container { width:100%; max-width:500px; }
 </style>
 </head>
 <body>
@@ -26,7 +34,8 @@ internal object LazyCaptchaHtml {
         <div class="lazycaptcha"
              data-sitekey="${siteKey.htmlEscape()}"
              data-type="${type.htmlEscape()}"
-             data-theme="${theme.htmlEscape()}"></div>
+             data-theme="${theme.htmlEscape()}"
+             data-widget="${widget.htmlEscape()}"$widthAttr></div>
     </div>
     <script src="${scriptUrl.htmlEscape()}" async defer></script>
     <script>

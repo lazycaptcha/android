@@ -51,7 +51,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.lazycaptcha"
                 artifactId = "lazycaptcha"
-                version = "0.1.0"
+version = "2.0.0"
 
                 pom {
                     name.set("LazyCaptcha Android SDK")

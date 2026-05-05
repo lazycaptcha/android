@@ -30,10 +30,12 @@ object LazyCaptcha {
         siteKey: String,
         baseUrl: String = "https://lazycaptcha.com",
         type: String = "auto",
-        theme: String = "light",
+        theme: String = "auto",
+        widget: String = "standard",
+        width: String? = null,
     ) {
         require(siteKey.isNotBlank()) { "siteKey cannot be blank" }
-        config = LazyCaptchaConfig(siteKey, baseUrl.trimEnd('/'), type, theme)
+        config = LazyCaptchaConfig(siteKey, baseUrl.trimEnd('/'), type, theme, widget, width)
     }
 
     internal fun requireConfig(): LazyCaptchaConfig {
@@ -56,6 +58,8 @@ object LazyCaptcha {
             putExtra(LazyCaptchaActivity.EXTRA_BASE_URL, cfg.baseUrl)
             putExtra(LazyCaptchaActivity.EXTRA_TYPE, cfg.type)
             putExtra(LazyCaptchaActivity.EXTRA_THEME, cfg.theme)
+            putExtra(LazyCaptchaActivity.EXTRA_WIDGET, cfg.widget)
+            putExtra(LazyCaptchaActivity.EXTRA_WIDTH, cfg.width)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
@@ -67,6 +71,8 @@ data class LazyCaptchaConfig(
     val baseUrl: String,
     val type: String,
     val theme: String,
+    val widget: String,
+    val width: String?,
 )
 
 sealed class LazyCaptchaResult {

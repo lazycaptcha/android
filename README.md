@@ -18,7 +18,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.lazycaptcha:lazycaptcha:0.1.0")
+    implementation("com.lazycaptcha:lazycaptcha:2.0.0")
 }
 ```
 
@@ -31,7 +31,7 @@ dependencyResolutionManagement {
     }
 }
 dependencies {
-    implementation("com.github.yourusername:lazycaptcha-android-sdk:v0.1.0")
+    implementation("com.github.yourusername:lazycaptcha-android-sdk:v2.0.0")
 }
 ```
 
@@ -50,10 +50,14 @@ class MyApp : Application() {
             baseUrl = "https://lazycaptcha.com",  // or self-hosted
             type = "auto",
             theme = "light",
+            widget = "standard",
+            width = "420px",
         )
     }
 }
 ```
+
+`widget` accepts `standard`, `compact`, `newsletter`, or `login`. `newsletter` stays intentionally skinny, and `width` is capped at `500px` by the hosted widget.
 
 ## Usage
 
@@ -82,7 +86,7 @@ LazyCaptcha.present(context) { result ->
 }
 ```
 
-The SDK opens a modal `LazyCaptchaActivity` with the widget. When the user solves it, the activity closes and your callback fires with the token.
+The SDK opens a modal `LazyCaptchaActivity` with the widget. When the user completes the challenge flow, the activity closes and your callback fires with the token.
 
 ### Verify on your backend
 

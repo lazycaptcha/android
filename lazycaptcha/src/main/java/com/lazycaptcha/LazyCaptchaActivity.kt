@@ -23,6 +23,8 @@ class LazyCaptchaActivity : AppCompatActivity() {
         const val EXTRA_BASE_URL = "base_url"
         const val EXTRA_TYPE = "type"
         const val EXTRA_THEME = "theme"
+        const val EXTRA_WIDGET = "widget"
+        const val EXTRA_WIDTH = "width"
     }
 
     private var resolved = false
@@ -79,9 +81,11 @@ class LazyCaptchaActivity : AppCompatActivity() {
         }
         val baseUrl = intent.getStringExtra(EXTRA_BASE_URL) ?: "https://lazycaptcha.com"
         val type = intent.getStringExtra(EXTRA_TYPE) ?: "auto"
-        val theme = intent.getStringExtra(EXTRA_THEME) ?: "light"
+        val theme = intent.getStringExtra(EXTRA_THEME) ?: "auto"
+        val widget = intent.getStringExtra(EXTRA_WIDGET) ?: "standard"
+        val width = intent.getStringExtra(EXTRA_WIDTH)
 
-        val html = LazyCaptchaHtml.render(siteKey, baseUrl, type, theme)
+        val html = LazyCaptchaHtml.render(siteKey, baseUrl, type, theme, widget, width)
         webView.loadDataWithBaseURL(baseUrl, html, "text/html", "utf-8", null)
     }
 
